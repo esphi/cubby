@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIconFile</key>
+	<string>Cubby</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>Cubby</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.kutu.notch</string>
+	<key>CFBundleName</key>
+	<string>Cubby</string>
+	<key>CFBundleDisplayName</key>
+	<string>Cubby</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Cubby measures the level of the playing music to animate the notch in rhythm. Audio is never recorded.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Cubby listens to the microphone to light up the panel while you speak and to scroll your script with your voice. Nothing is recorded or leaves your Mac.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Cubby recognizes your speech on this Mac to find where you are in the script.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Cubby uses your approximate location to show the local weather. The last location is kept only on your Mac and sent, rounded, to Open-Meteo for the forecast.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Cubby uses your approximate location to show the local weather. The last location is kept only on your Mac and sent, rounded, to Open-Meteo for the forecast.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera mirror: check yourself before a call. Nothing is recorded, and the camera turns off when the panel closes.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Cubby reads your calendar to show today's meetings in the notch and remind you before they start.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Cubby uses Reminders to show today's to-dos, tick them off and add new ones.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Cubby controls playback in Spotify and Music and adds approved notes to Apple Notes.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Emre Yıldırım. MIT License.</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+	</array>
+	<key>SUFeedURL</key>
+	<string>https://github.com/esphi/cubby/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>FZn4yUnI4HvTIwhcIpcbvSdx0NKpKVEzXuA9Kabk1Wc=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+</dict>
+</plist>

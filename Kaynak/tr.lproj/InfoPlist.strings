@@ -1,0 +1,9 @@
+"NSMicrophoneUsageDescription" = "Cubby, konuşurken paneli parlatmak ve metni sesinle kaydırmak için mikrofonu dinler. Ses kaydedilmez, Mac'ten çıkmaz.";
+"NSSpeechRecognitionUsageDescription" = "Cubby, okuduğun yeri bulup metni o hızda kaydırmak için konuşmanı Mac'in içinde tanır.";
+"NSLocationUsageDescription" = "Cubby, bulunduğun yerin havasını göstermek için yaklaşık konumunu kullanır. Son konum yalnız Mac'inde saklanır, hava için Open-Meteo'ya yaklaşık olarak gönderilir.";
+"NSLocationWhenInUseUsageDescription" = "Cubby, bulunduğun yerin havasını göstermek için yaklaşık konumunu kullanır. Son konum yalnız Mac'inde saklanır, hava için Open-Meteo'ya yaklaşık olarak gönderilir.";
+"NSCameraUsageDescription" = "Kamera aynası: görüşmeden önce kendini görmen için. Görüntü kaydedilmez, panel kapanınca kamera kapanır.";
+"NSCalendarsFullAccessUsageDescription" = "Cubby, bugünkü toplantılarını notch'ta göstermek ve yaklaşınca haber vermek için takvimini okur.";
+"NSRemindersFullAccessUsageDescription" = "Cubby, bugünkü işlerini notch'ta göstermek, tiklediğinde tamamlamak ve yenisini eklemek için Anımsatıcılar'ı kullanır.";
+"NSAppleEventsUsageDescription" = "Cubby, Spotify ve Music’te oynatmayı denetler ve onayladığın notları Apple Notlar’a ekler.";
+"NSAudioCaptureUsageDescription" = "Cubby, çentiği müziğin ritmine göre hareket ettirmek için çalan müziğin yalnızca ses yüksekliğini ölçer. Ses kaydedilmez.";

@@ -1,0 +1,9 @@
+"NSMicrophoneUsageDescription" = "Cubby listens to the microphone to light up the panel while you speak and to scroll your script with your voice. Nothing is recorded or leaves your Mac.";
+"NSSpeechRecognitionUsageDescription" = "Cubby recognizes your speech on this Mac to find where you are in the script.";
+"NSLocationUsageDescription" = "Cubby uses your approximate location to show the local weather. The last location is kept only on your Mac and sent, rounded, to Open-Meteo for the forecast.";
+"NSLocationWhenInUseUsageDescription" = "Cubby uses your approximate location to show the local weather. The last location is kept only on your Mac and sent, rounded, to Open-Meteo for the forecast.";
+"NSCameraUsageDescription" = "Camera mirror: check yourself before a call. Nothing is recorded, and the camera turns off when the panel closes.";
+"NSCalendarsFullAccessUsageDescription" = "Cubby reads your calendar to show today's meetings in the notch and remind you before they start.";
+"NSRemindersFullAccessUsageDescription" = "Cubby uses Reminders to show today's to-dos, tick them off and add new ones.";
+"NSAppleEventsUsageDescription" = "Cubby controls playback in Spotify and Music and adds approved notes to Apple Notes.";
+"NSAudioCaptureUsageDescription" = "Cubby measures the level of the playing music to animate the notch in rhythm. Audio is never recorded.";
