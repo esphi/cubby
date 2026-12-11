@@ -1,18 +1,58 @@
-# Cubby
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Cubby">
+</p>
 
-Cubby, fareni izleyen küçük bir jöle maskotu olan ücretsiz ve açık kaynak bir macOS çentik uygulaması.
+<h1 align="center">Cubby</h1>
 
-[English](README.md)
+<p align="center"><b>MacBook çentiğin sonunda işe yarıyor.</b><br>
+Çentiğinde küçük, jöle gibi bir maskotun yaşadığı ücretsiz ve açık kaynak bir çentik uygulaması.</p>
 
-[![Cubby tanıtım](docs/cubby-demo.gif)](docs/cubby-demo.mp4)
+<p align="center">
+  <a href="https://github.com/esphi/cubby/releases/latest"><b>⬇ macOS için indir</b></a> ·
+  <a href="docs/cubby-film.mp4">▶ Filmi izle</a> ·
+  <a href="README.md">English</a>
+</p>
 
-[▶ 1 dakikalık tanıtım filmini izle](docs/cubby-demo.mp4)
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-7c5cff">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-yerel-7c5cff">
+  <img alt="İmzalı ve noter onaylı" src="https://img.shields.io/badge/imzal%C4%B1%20%26%20noter%20onayl%C4%B1-evet-5ee0a0">
+  <img alt="Lisans MIT" src="https://img.shields.io/badge/lisans-MIT-lightgrey">
+</p>
 
-**[Cubby'yi macOS için indir](https://github.com/esphi/cubby/releases/latest)** · Apple Silicon · macOS 14+ · imzalı ve noter onaylı
+<p align="center">
+  <a href="docs/cubby-film.mp4"><img src="docs/cubby-film.gif" width="860" alt="Cubby filminden önizleme"></a>
+</p>
 
-![Cubby'nin hâlleri](docs/cubby.png)
+## Neden Cubby
 
-## Ne yapıyor?
+- **Her şey bir dokunuş uzağında.** Müzik, dosyalar, pano, ajanda, odak sayacı ve Mac'inin durumu çentikten açılır.
+- **Gizliliğe saygılı.** Hesap yok, analiz yok, sunucu yok. Özetleri ve yapılacakları Mac'indeki yapay zekâ çıkarır.
+- **Bir kişiliği var.** Cubby imleci izler, göz kırpar, uyur, sevinir ve 160 kıyafetten birini giyer.
+
+## Kısa tur
+
+| | |
+|---|---|
+| <img src="docs/home.png" alt="Ana"><br>**Ana** · saat, müzik, sıradaki iş ve hızlı işlemler | <img src="docs/drop.png" alt="Bırakma hedefleri"><br>**Dosyalar** · dosyayı çentiğe sürükle, bir hedefe bırak |
+| <img src="docs/files.png" alt="Raf"><br>**Dönüştür** · JPG, HEIC, PDF, küçült, arka planı sil, yazıyı kopyala | <img src="docs/clipboard.png" alt="Pano"><br>**Pano** · kopyaladığın her şey, her yerden ⌃⌥V |
+| <img src="docs/pick.png" alt="Ekrandan yazı al"><br>**Ekrandan yazı al** (⌃⌥S) · kopyala, çevir ya da yapılacakları çıkar | <img src="docs/music.png" alt="Müzik"><br>**Müzik** · çentikte canlı, sözler ve ritimle |
+| <img src="docs/focus.png" alt="Odak"><br>**Odak** · çentikte kalan geri sayım | <img src="docs/ai.png" alt="Yapay zekâ"><br>**Yapay zekâ** · Claude Code ve Codex oturumları ve limitleri |
+| <img src="docs/settings.png" alt="Ayarlar"><br>**Ayarlar** · sekmeler, görünüm, kısayollar ve fazlası | <img src="docs/wardrobe.png" alt="Gardırop"><br>**Gardırop** · moduna göre değişen ya da senin seçtiğin kıyafetler |
+
+## Kısayollar
+
+| Kısayol | İşlem |
+|---|---|
+| ⌃⌥V | Pano geçmişi: oklarla seç, Enter ile yapıştır |
+| ⌃⌥S | Ekrandan yazı al |
+| ⌃⌥N | Cubby'ye söyle: cümleyi anımsatıcıya, etkinliğe, sayaca ya da nota çevirir |
+| ⌃⌥P | Teleprompter'ı başlat ya da duraklat |
+| ⌃⌥⇧V | Biçimsiz yapıştır |
+| ⌃⌥M | Mikrofonu kapat ya da aç |
+| ⌃⌥← ⌃⌥→ ⌃⌥↩ ⌃⌥⌫ | Pencere hizalama: yarım, doldur, geri al (varsayılan kapalı) |
+
+## Neler yapıyor
 
 **Kapalıyken** çalan şarkıyı, yaklaşan toplantıyı, odak süresini, Steam dahil indirmeleri, canlı maç skorunu veya Claude Code ve Codex'in çalıştığını ya da seni beklediğini gösterebilir. Cubby varsayılan olarak sağda kalır, skor ve diğer durum bilgileri solda görünür. Bunu Ayarlar'dan değiştirebilirsin.
 
@@ -34,17 +74,14 @@ Cubby, fareni izleyen küçük bir jöle maskotu olan ücretsiz ve açık kaynak
 
 Dosyayı seçip biçimini değiştir, küçült, arka planını kaldır veya içindeki yazıyı kopyala. Asıl dosya olduğu gibi kalır. Çıktılar İndirilenler'deki `Cubby` klasörüne gider.
 
-![Dosyalar](docs/files.png)
 
 Dosyayı çentiğe sürüklerken doğrudan bir işlem hedefine de bırakabilirsin.
 
-![Bırakma hedefleri](docs/drop.png)
 
 ### Ekrandan yazı al (⌃⌥S)
 
 Ekranda bir bölgeyi çerçevele. Yazısını kopyala, çevir veya ara, QR bağlantısını aç ya da seçim hakkında soru sor. Özetler, yanıtlar ve yapılacaklar için Mac'indeki model kullanılır.
 
-![Seçilen bölgeden yapılacakları çıkarma](docs/pick.png)
 
 ### Diğer özellikler
 
@@ -91,6 +128,9 @@ PNG dosyasını `Kaynak/maskot/esya` klasörüne koy. [CubbyLook.swift](Sources/
 
 ## Gizlilik
 
+<details>
+<summary>Hesap, analiz ya da sunucu yok. Hangi hizmetlere neden bağlandığını göster.</summary>
+
 Cubby'nin hesabı, analitik takibi veya kendi sunucusu yok. Cubby takvim ve anımsatıcı verilerini, pano geçmişini, ekran süresini, sesi, ekran seçimlerini ve yapay zekâ oturum kayıtlarını Mac'inde işler. Pano geçmişi, bilinen parola yöneticilerinden kopyalanan ve hassas olarak işaretlenen öğeleri atlar. Claude Code izin istekleri yerel bir soketten geçer. Steam indirme durumu yerel dosyalardan okunur.
 
 | Servis | Adres ve veri |
@@ -108,7 +148,12 @@ Konumu macOS Konum Servisleri alır. Yer adını bulmak için yuvarlanmış koor
 
 **Ara** düğmesine basınca tarayıcı seçtiğin yazıyı `www.google.com/search` adresine gönderir. QR, pano veya toplantı bağlantısını açarsan bağlantı tarayıcıya ya da ilgili uygulamaya aktarılır. Cubby, `meet.google.com`, `zoom.us` alt alanları, `teams.microsoft.com`, `teams.live.com`, `webex.com` alt alanları, `facetime.apple.com`, `whereby.com` ve `discord.gg` toplantı bağlantılarını tanır. SportScore kaynak bağlantısı `sportscore.com/`, Twelve Data kayıt bağlantısı `twelvedata.com/register` adresini açar. **ChatGPT'de aç**, seçili oturumu Codex bağlantılarını açan uygulamaya aktarır.
 
+</details>
+
 ## İzinler
+
+<details>
+<summary>Bütün izinler isteğe bağlı. Tam listeyi göster.</summary>
 
 Cubby'yi bu izinleri vermeden çalıştırabilirsin.
 
@@ -129,6 +174,8 @@ Cubby'yi bu izinleri vermeden çalıştırabilirsin.
 
 Çentikteki kamera ve mikrofon göstergeleri, mikrofonu susturma ve görüşmede müziği duraklatma, kamera veya mikrofon kayıt izni gerektirmeden aygıt durumunu ya da denetimlerini kullanır.
 
+</details>
+
 ## Teşekkürler
 
 Şiirler ve dinî bayram tarihleri Masa'dan (MIT) alındı. Düğme fikri Liquid Glass UI'dan (MIT) geldi. Cubby çizimleri ChatGPT ile üretildi.
@@ -141,6 +188,5 @@ Kod açıklamaları Türkçe. Her iki dilde de issue ve pull request açabilirsi
 
 [MIT](LICENSE)
 
-## Teşekkür
 
 Film müziği: Kevin MacLeod, "Chill Wave" ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisanslı.

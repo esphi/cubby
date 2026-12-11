@@ -1,18 +1,58 @@
-# Cubby
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Cubby">
+</p>
 
-Cubby is a free, open-source macOS notch app with a small jelly mascot that follows your cursor.
+<h1 align="center">Cubby</h1>
 
-[Türkçe](README.tr.md)
+<p align="center"><b>Your MacBook notch, finally useful.</b><br>
+A free, open-source notch app with a tiny jelly mascot that lives in your notch.</p>
 
-[![Cubby demo](docs/cubby-demo.gif)](docs/cubby-demo.mp4)
+<p align="center">
+  <a href="https://github.com/esphi/cubby/releases/latest"><b>⬇ Download for macOS</b></a> ·
+  <a href="docs/cubby-film.mp4">▶ Watch the film</a> ·
+  <a href="README.tr.md">Türkçe</a>
+</p>
 
-[▶ Watch the 1-minute film](docs/cubby-demo.mp4)
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-7c5cff">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-native-7c5cff">
+  <img alt="Signed and notarized" src="https://img.shields.io/badge/signed%20%26%20notarized-yes-5ee0a0">
+  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
+</p>
 
-**[Download Cubby for macOS](https://github.com/esphi/cubby/releases/latest)** · Apple Silicon · macOS 14+ · signed and notarized
+<p align="center">
+  <a href="docs/cubby-film.mp4"><img src="docs/cubby-film.gif" width="860" alt="Cubby film preview"></a>
+</p>
 
-![Cubby's moods](docs/cubby.png)
+## Why Cubby
 
-## What it does
+- **Everything one hover away.** Music, files, clipboard, agenda, focus timer and your Mac's status open right from the notch.
+- **Private by design.** No account, no analytics, no server. Summaries and to-dos use the AI model on your Mac.
+- **It has a personality.** Cubby follows your cursor, blinks, sleeps, celebrates and wears one of 160 outfits.
+
+## Tour
+
+| | |
+|---|---|
+| <img src="docs/home.png" alt="Home"><br>**Home** · time, music, what's next and quick actions | <img src="docs/drop.png" alt="Drop targets"><br>**Files** · drag a file to the notch and drop it on a target |
+| <img src="docs/files.png" alt="Shelf"><br>**Convert** · JPG, HEIC, PDF, shrink, remove background, copy text | <img src="docs/clipboard.png" alt="Clipboard"><br>**Clipboard** · everything you copy, ⌃⌥V from anywhere |
+| <img src="docs/pick.png" alt="Grab text"><br>**Grab text** (⌃⌥S) · copy, translate or find to-dos with on-device AI | <img src="docs/music.png" alt="Music"><br>**Music** · live in the notch, with lyrics and rhythm |
+| <img src="docs/focus.png" alt="Focus"><br>**Focus** · a countdown that stays in the notch | <img src="docs/ai.png" alt="AI"><br>**AI** · Claude Code and Codex sessions and limits at a glance |
+| <img src="docs/settings.png" alt="Settings"><br>**Settings** · tabs, looks, shortcuts and more | <img src="docs/wardrobe.png" alt="Wardrobe"><br>**Wardrobe** · outfits that follow your mood, or one you pick |
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| ⌃⌥V | Clipboard history: arrows to pick, Enter to paste |
+| ⌃⌥S | Grab text from the screen |
+| ⌃⌥N | Tell Cubby: turn a sentence into a reminder, event, timer or note |
+| ⌃⌥P | Start or pause the teleprompter |
+| ⌃⌥⇧V | Paste without formatting |
+| ⌃⌥M | Mute or unmute the microphone |
+| ⌃⌥← ⌃⌥→ ⌃⌥↩ ⌃⌥⌫ | Window snapping: halves, fill, restore (off by default) |
+
+## Everything it does
 
 **While the notch is closed**, it can show the song that's playing, your next meeting, a focus timer, a download including Steam, a live football score, or whether Claude Code and Codex are working or waiting for you. Cubby stays on the right by default, leaving scores and other status information on the left. You can change this in Settings.
 
@@ -34,17 +74,14 @@ Cubby is a free, open-source macOS notch app with a small jelly mascot that foll
 
 Pick a file to change its format, shrink it, remove its background or copy its text. Originals stay intact. Output files go to `Downloads/Cubby`.
 
-![Files tab](docs/files.png)
 
 You can also drop a file straight onto a target while dragging it to the notch.
 
-![Drop targets](docs/drop.png)
 
 ### Grab text from screen (⌃⌥S)
 
 Frame part of the screen to copy, translate or search its text, open a QR link, or ask about the selection. Summaries, answers and to-dos use the model on your Mac.
 
-![Finding to-dos in a picked area](docs/pick.png)
 
 ### Also
 
@@ -91,6 +128,9 @@ Put the PNG in `Kaynak/maskot/esya`. Add a matching `CubbyItem` case in [CubbyLo
 
 ## Privacy
 
+<details>
+<summary>No account, analytics or server. Show which services Cubby contacts and why.</summary>
+
 Cubby has no account, analytics or server of its own. Cubby processes calendar and reminder data, clipboard history, screen time, audio, screen selections and AI session logs on your Mac. Clipboard history skips copies from known password managers and items marked as sensitive. Claude Code permission requests pass through a local socket. Steam download status comes from local files.
 
 | Service | Destination and data |
@@ -108,7 +148,12 @@ macOS Location Services obtains your location. Apple's reverse geocoding service
 
 When you choose **Search**, your browser sends the selected text to `www.google.com/search`. Opening a QR, clipboard or meeting link hands it to the browser or the associated app. Cubby recognizes meeting links from `meet.google.com`, Zoom subdomains under `zoom.us`, `teams.microsoft.com`, `teams.live.com`, Webex subdomains under `webex.com`, `facetime.apple.com`, `whereby.com` and `discord.gg`. The SportScore credit and Twelve Data sign-up links open `sportscore.com/` and `twelvedata.com/register`. **Open in ChatGPT** hands the selected thread to the app that handles Codex links.
 
+</details>
+
 ## Permissions
+
+<details>
+<summary>Every permission is optional. Show the full list.</summary>
 
 You can run Cubby without granting these permissions.
 
@@ -129,18 +174,16 @@ You can run Cubby without granting these permissions.
 
 The notch's camera and microphone indicators, microphone mute and call-based music pausing use device status or controls without camera or microphone capture permissions.
 
+</details>
+
 ## Credits
 
-Masa (MIT) provided the poems and religious holiday dates. Liquid Glass UI (MIT) inspired the button design. Cubby's illustrations were generated with ChatGPT.
+Masa (MIT) provided the poems and religious holiday dates. Liquid Glass UI (MIT) inspired the button design. Cubby's illustrations were generated with ChatGPT. Football scores come from [SportScore](https://sportscore.com/). File action, clipboard and screenshot ideas came from Nashi, ClipBoardLine and Tendedero. See [Lisanslar.txt](Kaynak/veri/Lisanslar.txt) for notices.
 
-Football scores come from [SportScore](https://sportscore.com/). File action, clipboard and screenshot ideas came from Nashi, ClipBoardLine and Tendedero. See [Lisanslar.txt](Kaynak/veri/Lisanslar.txt) for notices.
+Film music: "Chill Wave" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The code comments are in Turkish. Issues and pull requests are welcome in either language.
 
 ## License
 
 [MIT](LICENSE)
-
-## Credits
-
-Film music: "Chill Wave" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
