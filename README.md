@@ -4,6 +4,12 @@ Cubby is a free, open-source macOS notch app with a small jelly mascot that foll
 
 [Türkçe](README.tr.md)
 
+[![Cubby demo](docs/cubby-demo.gif)](docs/cubby-demo.mp4)
+
+[▶ Watch the 1-minute film](docs/cubby-demo.mp4)
+
+**[Download Cubby for macOS](https://github.com/esphi/cubby/releases/latest)** · Apple Silicon · macOS 14+ · signed and notarized
+
 ![Cubby's moods](docs/cubby.png)
 
 ## What it does
@@ -134,3 +140,7 @@ The code comments are in Turkish. Issues and pull requests are welcome in either
 ## License
 
 [MIT](LICENSE)
+
+## Credits
+
+Film music: "Chill Wave" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

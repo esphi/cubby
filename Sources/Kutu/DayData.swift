@@ -242,6 +242,8 @@ final class Market: ObservableObject {
 
     /// Kur isteği yalnız kartlardan biri görünürken başlar.
     func watchRates(visible: () -> Bool) async {
+        // Deneme modunda refresh() erken döner ve bekleme süresi kurulmaz: döngü ana iş parçacığını kilitlerdi.
+        guard MusicDemo.active == nil else { return }
         while !Task.isCancelled && visible() {
             let wait = nextRateRequest - ProcessInfo.processInfo.systemUptime
             if wait > 0 {

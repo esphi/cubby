@@ -4,6 +4,12 @@ Cubby, fareni izleyen küçük bir jöle maskotu olan ücretsiz ve açık kaynak
 
 [English](README.md)
 
+[![Cubby tanıtım](docs/cubby-demo.gif)](docs/cubby-demo.mp4)
+
+[▶ 1 dakikalık tanıtım filmini izle](docs/cubby-demo.mp4)
+
+**[Cubby'yi macOS için indir](https://github.com/esphi/cubby/releases/latest)** · Apple Silicon · macOS 14+ · imzalı ve noter onaylı
+
 ![Cubby'nin hâlleri](docs/cubby.png)
 
 ## Ne yapıyor?
@@ -134,3 +140,7 @@ Kod açıklamaları Türkçe. Her iki dilde de issue ve pull request açabilirsi
 ## Lisans
 
 [MIT](LICENSE)
+
+## Teşekkür
+
+Film müziği: Kevin MacLeod, "Chill Wave" ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisanslı.
