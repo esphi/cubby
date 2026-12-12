@@ -51,20 +51,20 @@ Requires macOS 14 Sonoma or later on an Apple Silicon Mac.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/home.png" alt="Home tab"><br><b>Home</b><br>The time, what's playing, what's next, a live score and quick actions in one hover.</td>
-    <td width="50%"><img src="docs/drop.png" alt="Drop targets"><br><b>Drop a file on the notch</b><br>Turn it into a JPG, shrink it, remove its background or make a PDF before you let go.</td>
+    <td width="50%" valign="top"><img src="docs/home.png" alt="Home tab"><br><b>Home</b><br>The time, what's playing, what's next, a live score and quick actions in one hover.</td>
+    <td width="50%" valign="top"><img src="docs/drop.png" alt="Drop targets"><br><b>Drop a file on the notch</b><br>Turn it into a JPG, shrink it, remove its background or make a PDF before you let go.</td>
   </tr>
   <tr>
-    <td><img src="docs/pick.png" alt="Grab text"><br><b>Grab text from the screen</b> <kbd>⌃⌥S</kbd><br>Frame any part of the screen to copy, translate or summarize the text, or pull to-dos out of it with on-device AI.</td>
-    <td><img src="docs/clipboard.png" alt="Clipboard history"><br><b>Clipboard history</b> <kbd>⌃⌥V</kbd><br>Everything you copied, searchable. Password managers are skipped.</td>
+    <td valign="top"><img src="docs/pick.png" alt="Grab text"><br><b>Grab text from the screen</b> <kbd>⌃⌥S</kbd><br>Frame any part of the screen to copy, translate or summarize the text, or pull to-dos out of it with on-device AI.</td>
+    <td valign="top"><img src="docs/clipboard.png" alt="Clipboard history"><br><b>Clipboard history</b> <kbd>⌃⌥V</kbd><br>Everything you copied, searchable. Password managers are skipped.</td>
   </tr>
   <tr>
-    <td><img src="docs/music.png" alt="Music"><br><b>Music</b><br>Spotify and Music with artwork, synced lyrics and a notch edge that moves with the beat. Internet radio is built in.</td>
-    <td><img src="docs/ai.png" alt="AI sessions"><br><b>Claude Code and Codex</b><br>See when a session finishes or needs you, follow its steps live and keep an eye on your usage limits.</td>
+    <td valign="top"><img src="docs/music.png" alt="Music"><br><b>Music</b><br>Spotify and Music with artwork, synced lyrics and a notch edge that moves with the beat. Internet radio is built in.</td>
+    <td valign="top"><img src="docs/ai.png" alt="AI sessions"><br><b>Claude Code and Codex</b><br>See when a session finishes or needs you, follow its steps live and keep an eye on your usage limits.</td>
   </tr>
   <tr>
-    <td><img src="docs/focus.png" alt="Focus"><br><b>Focus</b><br>A timer that stays in the closed notch, plus your screen time.</td>
-    <td><img src="docs/wardrobe.png" alt="Wardrobe"><br><b>Wardrobe</b><br>160 outfits. Pick one, or let Cubby dress for its mood, what you're doing or the genre that's playing.</td>
+    <td valign="top"><img src="docs/focus.png" alt="Focus"><br><b>Focus</b><br>A timer that stays in the closed notch, plus your screen time.</td>
+    <td valign="top"><img src="docs/wardrobe.png" alt="Wardrobe"><br><b>Wardrobe</b><br>160 outfits. Pick one, or let Cubby dress for its mood, what you're doing or the genre that's playing.</td>
   </tr>
 </table>
 

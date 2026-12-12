@@ -51,20 +51,20 @@ Apple Silicon'lu bir Mac'te macOS 14 Sonoma ya da sonrası gerekir.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/home.png" alt="Ana sekme"><br><b>Ana</b><br>Saat, çalan şarkı, sıradaki iş, canlı skor ve hızlı işlemler tek bakışta.</td>
-    <td width="50%"><img src="docs/drop.png" alt="Bırakma hedefleri"><br><b>Dosyayı çentiğe bırak</b><br>Bırakmadan önce seç: JPG yap, küçült, arka planı sil ya da PDF yap.</td>
+    <td width="50%" valign="top"><img src="docs/home.png" alt="Ana sekme"><br><b>Ana</b><br>Saat, çalan şarkı, sıradaki iş, canlı skor ve hızlı işlemler tek bakışta.</td>
+    <td width="50%" valign="top"><img src="docs/drop.png" alt="Bırakma hedefleri"><br><b>Dosyayı çentiğe bırak</b><br>Bırakmadan önce seç: JPG yap, küçült, arka planı sil ya da PDF yap.</td>
   </tr>
   <tr>
-    <td><img src="docs/pick.png" alt="Ekrandan yazı al"><br><b>Ekrandan yazı al</b> <kbd>⌃⌥S</kbd><br>Ekranın bir bölümünü seç; yazıyı kopyala, çevir, özetle ya da içindeki yapılacakları aygıttaki yapay zekâyla çıkar.</td>
-    <td><img src="docs/clipboard.png" alt="Pano geçmişi"><br><b>Pano geçmişi</b> <kbd>⌃⌥V</kbd><br>Kopyaladığın her şey, aranabilir. Parola yöneticilerinden gelenler atlanır.</td>
+    <td valign="top"><img src="docs/pick.png" alt="Ekrandan yazı al"><br><b>Ekrandan yazı al</b> <kbd>⌃⌥S</kbd><br>Ekranın bir bölümünü seç; yazıyı kopyala, çevir, özetle ya da içindeki yapılacakları aygıttaki yapay zekâyla çıkar.</td>
+    <td valign="top"><img src="docs/clipboard.png" alt="Pano geçmişi"><br><b>Pano geçmişi</b> <kbd>⌃⌥V</kbd><br>Kopyaladığın her şey, aranabilir. Parola yöneticilerinden gelenler atlanır.</td>
   </tr>
   <tr>
-    <td><img src="docs/music.png" alt="Müzik"><br><b>Müzik</b><br>Spotify ve Müzik; kapak, eşzamanlı sözler ve vuruşla hareket eden çentik kenarı. İnternet radyosu da var.</td>
-    <td><img src="docs/ai.png" alt="Yapay zekâ oturumları"><br><b>Claude Code ve Codex</b><br>Bir oturum bittiğinde ya da seni beklediğinde gör, adımlarını canlı izle, kullanım limitlerine göz kulak ol.</td>
+    <td valign="top"><img src="docs/music.png" alt="Müzik"><br><b>Müzik</b><br>Spotify ve Müzik; kapak, eşzamanlı sözler ve vuruşla hareket eden çentik kenarı. İnternet radyosu da var.</td>
+    <td valign="top"><img src="docs/ai.png" alt="Yapay zekâ oturumları"><br><b>Claude Code ve Codex</b><br>Bir oturum bittiğinde ya da seni beklediğinde gör, adımlarını canlı izle, kullanım limitlerine göz kulak ol.</td>
   </tr>
   <tr>
-    <td><img src="docs/focus.png" alt="Odak"><br><b>Odak</b><br>Kapalı çentikte kalan bir sayaç ve ekran süren.</td>
-    <td><img src="docs/wardrobe.png" alt="Gardırop"><br><b>Gardırop</b><br>160 kıyafet. Birini seç ya da Cubby moduna, ne yaptığına veya çalan müziğin türüne göre giyinsin.</td>
+    <td valign="top"><img src="docs/focus.png" alt="Odak"><br><b>Odak</b><br>Kapalı çentikte kalan bir sayaç ve ekran süren.</td>
+    <td valign="top"><img src="docs/wardrobe.png" alt="Gardırop"><br><b>Gardırop</b><br>160 kıyafet. Birini seç ya da Cubby moduna, ne yaptığına veya çalan müziğin türüne göre giyinsin.</td>
   </tr>
 </table>
 
