@@ -1,0 +1,11 @@
+name: Feature idea
+description: Suggest something Cubby could do.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Cubby to do?
+      description: Tell us the situation you're in and what would make it easier. A sketch or a screenshot of a similar app is welcome.
+    validations:
+      required: true
