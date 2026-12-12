@@ -27,66 +27,63 @@ struct CubbyPersona: Identifiable {
     let id: String
     let tr: String
     let en: String
-    let skin: CubbySkin
-    let items: [CubbyItem]
+    let outfit: CubbyOutfit
     let genres: [MusicFamily]
 
     var title: String { Lang.isEnglish ? en : tr }
 
-    private init(_ id: String, _ tr: String, _ en: String, _ skin: CubbySkin,
-                 _ items: [CubbyItem], genres: [MusicFamily] = []) {
+    private init(_ id: String, _ tr: String, _ en: String, _ outfit: CubbyOutfit, genres: [MusicFamily] = []) {
         self.id = id
         self.tr = tr
         self.en = en
-        self.skin = skin
-        self.items = items
+        self.outfit = outfit
         self.genres = genres
     }
 
     static let all: [Self] = [
-        .init("rapci", "Rapçi", "Rapper", .mavi, [.rapcisapka, .altingozluk, .zincir, .teyp], genres: [.rap]),
-        .init("popcu", "Popçu", "Pop singer", .pembe, [.popsac, .yildizgozluk, .tuylu, .mikrofon], genres: [.pop]),
-        .init("rockci", "Rockçı", "Rocker", .kirmizi, [.rocksac, .gozluk, .civili, .gitar], genres: [.rock]),
-        .init("punkci", "Punkçı", "Punk rocker", .turkuaz, [.mohawk, .piksel, .civili, .gitar], genres: [.punk]),
-        .init("hippi", "Hippi", "Hippie", .yesil, [.hippisac, .hippigozluk, .bariskolye, .lale], genres: [.reggae]),
-        .init("seksenler", "Seksenler", "Eighties", .turuncu, [.sporcusac, .ucboyut, .madalya, .kaset]),
-        .init("cazci", "Cazcı", "Jazz musician", .mavi, [.silindir, .papyon, .saksafon], genres: [.jazz]),
-        .init("dj", "DJ", "DJ", .turkuaz, [.kulaklik, .vr, .teyp], genres: [.electronic]),
-        .init("turkucu", "Türkücü", "Folk singer", .turuncu, [.kasket, .palabiyik, .tespih], genres: [.folk]),
-        .init("insaatci", "İnşaatçı", "Builder", .mavi, [.baret, .yelek, .anahtar]),
-        .init("muhendis", "Mühendis", "Engineer", .buz, [.muhendis, .yelek, .proje]),
-        .init("doktor", "Doktor", "Doctor", .beyaz, [.cerrah, .stetoskop, .kalem]),
-        .init("polis", "Polis", "Police officer", .mavi, [.polis, .gozluk, .kravat, .megafon]),
-        .init("asci", "Aşçı", "Chef", .kirmizi, [.asci, .palabiyik, .pizza]),
-        .init("pilot", "Pilot", "Pilot", .krom, [.pilot, .gozluk, .roket]),
-        .init("itfaiyeci", "İtfaiyeci", "Firefighter", .turuncu, [.itfaiye, .yelek, .fener]),
-        .init("bilim-insani", "Bilim insanı", "Scientist", .buz, [.kep, .ninegozluk, .mikroskop]),
-        .init("dayi", "Dayı", "Uncle", .sari, [.kasket, .palabiyik, .cay]),
-        .init("babaanne", "Babaanne", "Grandma", .cilek, [.yazma, .ninegozluk, .cay]),
-        .init("padisah", "Padişah", "Sultan", .altin, [.kavuk, .sakal, .pelerin, .tespih]),
-        .init("durumcu", "Dürümcü", "Wrap maker", .turuncu, [.fes, .palabiyik, .durum]),
-        .init("ninja", "Ninja", "Ninja", .mor, [.ninja, .kilic]),
-        .init("samuray", "Samuray", "Samurai", .kirmizi, [.samuray, .kilic]),
-        .init("korsan", "Korsan", "Pirate", .turuncu, [.korsan, .gozbandi, .kilic]),
-        .init("vampir", "Vampir", "Vampire", .beyaz, [.vampirsac, .pelerin]),
-        .init("mumya", "Mumya", "Mummy", .sari, [.mumya, .fener]),
-        .init("uzayli", "Uzaylı", "Alien", .yesil, [.uzayli, .robot]),
-        .init("buyucu", "Büyücü", "Wizard", .mor, [.sihirbaz, .sakal, .pelerin, .asa]),
-        .init("dedektif", "Dedektif", "Detective", .krom, [.dedektif, .monokl, .kravat, .buyutec]),
-        .init("kovboy", "Kovboy", "Cowboy", .turuncu, [.kovboy, .palabiyik, .kaktus]),
-        .init("viking", "Viking", "Viking", .buz, [.viking, .sakal, .kilic]),
-        .init("astronot", "Astronot", "Astronaut", .galaksi, [.astronot, .roket]),
-        .init("prens", "Prens", "Prince", .mavi, [.tac, .pelerin, .kilic]),
-        .init("prenses", "Prenses", "Princess", .pembe, [.tac, .pelerin, .lale]),
-        .init("boksor", "Boksör", "Boxer", .kirmizi, [.madalya, .boks]),
-        .init("sporcu", "Sporcu", "Athlete", .turkuaz, [.sporcusac, .madalya, .basketbol]),
-        .init("balikci", "Balıkçı", "Angler", .yesil, [.kaptan, .olta]),
-        .init("tatilci", "Tatilci", "Vacationer", .karpuz, [.hasir, .gozluk, .dondurma]),
-        .init("kahvalti", "Kahvaltı", "Breakfast", .sari, [.yumurta, .simit]),
-        .init("deli-profesor", "Deli profesör", "Mad professor", .gokkusagi, [.ampul, .ucboyut, .mikroskop]),
-        .init("tavuk-kral", "Tavuk kral", "Chicken king", .altin, [.tac, .pelerin, .tavuk]),
-        .init("maestro", "Maestro", "Maestro", .krom, [.silindir, .papyon, .asa], genres: [.classical]),
-        .init("soul", "Soul şarkıcısı", "Soul singer", .lav, [.afro, .altingozluk, .papyon, .mikrofon], genres: [.rnb]),
+        .init("rapci", "Rapçi", "Rapper", .rapcisapka, genres: [.rap]),
+        .init("popcu", "Popçu", "Pop singer", .popsac, genres: [.pop]),
+        .init("rockci", "Rockçı", "Rocker", .rocksac, genres: [.rock]),
+        .init("punkci", "Punkçı", "Punk rocker", .mohawk, genres: [.punk]),
+        .init("hippi", "Hippi", "Hippie", .hippisac, genres: [.reggae]),
+        .init("seksenler", "Seksenler", "Eighties", .sporcusac),
+        .init("cazci", "Cazcı", "Jazz musician", .saksafon, genres: [.jazz]),
+        .init("dj", "DJ", "DJ", .kulaklik, genres: [.electronic]),
+        .init("turkucu", "Türkücü", "Folk singer", .kasket, genres: [.folk]),
+        .init("insaatci", "İnşaatçı", "Builder", .baret),
+        .init("muhendis", "Mühendis", "Engineer", .muhendis),
+        .init("doktor", "Doktor", "Doctor", .cerrah),
+        .init("polis", "Polis", "Police officer", .polis),
+        .init("asci", "Aşçı", "Chef", .asci),
+        .init("pilot", "Pilot", "Pilot", .pilot),
+        .init("itfaiyeci", "İtfaiyeci", "Firefighter", .itfaiye),
+        .init("bilim-insani", "Bilim insanı", "Scientist", .mikroskop),
+        .init("dayi", "Dayı", "Uncle", .kasket),
+        .init("babaanne", "Babaanne", "Grandma", .yazma),
+        .init("padisah", "Padişah", "Sultan", .kavuk),
+        .init("durumcu", "Dürümcü", "Wrap maker", .fes),
+        .init("ninja", "Ninja", "Ninja", .ninja),
+        .init("samuray", "Samuray", "Samurai", .samuray),
+        .init("korsan", "Korsan", "Pirate", .korsan),
+        .init("vampir", "Vampir", "Vampire", .vampirsac),
+        .init("mumya", "Mumya", "Mummy", .mumya),
+        .init("uzayli", "Uzaylı", "Alien", .uzayli),
+        .init("buyucu", "Büyücü", "Wizard", .sihirbaz),
+        .init("dedektif", "Dedektif", "Detective", .dedektif),
+        .init("kovboy", "Kovboy", "Cowboy", .kovboy),
+        .init("viking", "Viking", "Viking", .viking),
+        .init("astronot", "Astronot", "Astronaut", .astronot),
+        .init("prens", "Prens", "Prince", .tac),
+        .init("prenses", "Prenses", "Princess", .tac),
+        .init("boksor", "Boksör", "Boxer", .boks),
+        .init("sporcu", "Sporcu", "Athlete", .basketbol),
+        .init("balikci", "Balıkçı", "Angler", .olta),
+        .init("tatilci", "Tatilci", "Vacationer", .hasir),
+        .init("kahvalti", "Kahvaltı", "Breakfast", .yumurta),
+        .init("deli-profesor", "Deli profesör", "Mad professor", .ampul),
+        .init("tavuk-kral", "Tavuk kral", "Chicken king", .tavuk),
+        .init("maestro", "Maestro", "Maestro", .asa, genres: [.classical]),
+        .init("soul", "Soul şarkıcısı", "Soul singer", .afro, genres: [.rnb]),
     ]
 
     static func forGenre(_ genre: String?) -> Self? {

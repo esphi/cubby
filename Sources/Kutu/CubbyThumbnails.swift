@@ -4,7 +4,7 @@ import SwiftUI
 enum CubbyThumbnail: Hashable {
     case look(CubbyLook)
     case skin(CubbySkin)
-    case item(CubbyItem)
+    case outfit(CubbyOutfit)
 
     private final class Key: NSObject {
         let value: CubbyThumbnail
@@ -53,8 +53,8 @@ enum CubbyThumbnail: Hashable {
             let resource = skin.imageResource
             return Self.load(resource.name, subdir: resource.subdir)
                 ?? (skin == .mor ? nil : Self.skin(.mor).cachedImage())
-        case .item(let item):
-            return Self.load(item.rawValue, subdir: "maskot/esya")
+        case .outfit(let outfit):
+            return Self.load(outfit.rawValue, subdir: CubbyArt.imageSubdir)
         case .look(let look):
             return Self.draw(look)
         }
@@ -80,36 +80,20 @@ enum CubbyThumbnail: Hashable {
                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         canvas.interpolationQuality = .high
         let bounds = CGRect(x: 0, y: 0, width: width, height: height).insetBy(dx: 4, dy: 4)
-        let figure = look.bodyRect(in: bounds, headroom: 0.98, sideRoom: 0.94)
-        canvas.draw(body, in: figure)
-        for item in look.items where item.behindEyes || item.slot == .neck {
-            draw(item, in: figure, on: canvas)
-        }
-        drawEyes(look, in: figure, on: canvas)
-        for item in look.items where !item.behindEyes && item.slot != .neck {
-            draw(item, in: figure, on: canvas)
+        let outfit = look.outfit.flatMap { Self.outfit($0).cachedImage() }
+        let layout = CubbyArt.layout(in: bounds, dressed: outfit != nil)
+        canvas.draw(outfit ?? body, in: layout.image)
+        if outfit == nil || look.outfit?.staticEyes != true {
+            drawEyes(look, in: layout.body, on: canvas)
         }
         return canvas.makeImage()
-    }
-
-    private static func draw(_ item: CubbyItem, in body: CGRect, on canvas: CGContext) {
-        guard let image = Self.item(item).cachedImage() else { return }
-        let p = item.place
-        let width = body.width * p.width
-        let height = width * CGFloat(image.height) / CGFloat(image.width)
-        canvas.saveGState()
-        canvas.translateBy(x: body.minX + body.width * p.x, y: body.minY + body.height * p.y)
-        canvas.rotate(by: p.angle * .pi / 180)
-        canvas.setAlpha(CGFloat(item.opacity))
-        canvas.draw(image, in: CGRect(x: -width / 2, y: -height / 2, width: width, height: height))
-        canvas.restoreGState()
     }
 
     private static func drawEyes(_ look: CubbyLook, in body: CGRect, on canvas: CGContext) {
         let pupilColor = CGColor(red: 0.05, green: 0.03, blue: 0.12, alpha: 1)
         let r = body.height * 0.2
-        for x in [0.345, 0.625] {
-            let eye = CGPoint(x: body.minX + body.width * x, y: body.minY + body.height * 0.52)
+        for index in 0..<2 {
+            let eye = CubbyArt.eye(index, in: body)
             if [.sleep, .happy, .music].contains(look.mood) {
                 let lightSkin = [CubbySkin.beyaz, .buz, .krom, .sari].contains(look.skin)
                 let half = r * 0.72

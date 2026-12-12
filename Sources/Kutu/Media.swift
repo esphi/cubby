@@ -380,7 +380,9 @@ final class NowPlaying: ObservableObject {
 
     private func showDemo(_ example: MusicDemo, second: Bool) {
         let rock = example == .rock
-        let t = Track(title: second ? L("Şehir Işıkları") : L("Gece Yürüyüşü"), artist: L("Cubby Örnek Sanatçı"),
+        // KUTU_DEMO_SARKI="Ad|Sanatçı": tanıtım filminde arkada çalan şarkı görünsün diye (yalnız deneme modu).
+        let custom = ProcessInfo.processInfo.environment["KUTU_DEMO_SARKI"]?.split(separator: "|").map(String.init)
+        let t = Track(title: custom?.first ?? (second ? L("Şehir Işıkları") : L("Gece Yürüyüşü")), artist: custom?.last ?? L("Cubby Örnek Sanatçı"),
                       album: "", duration: 200, source: .spotify, genre: rock ? "Rock" : "Turkish Hip-Hop/Rap")
         positionAt = 0
         positionDate = Date()

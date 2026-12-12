@@ -1,7 +1,7 @@
 import Foundation
 
-/// Gardırop kataloğu: her eşyanın yeri ve adı. Yeni eşya: resmi `Kaynak/maskot/esya`ya koy, buraya bir satır ekle.
-enum CubbySlot: String, CaseIterable { case head, face, neck, hand }
+/// Gardırop kategorileri. Her kıyafetin tam resmi `Kaynak/maskot/tam` içinde bulunur.
+enum CubbyCategory: Hashable { case head, face, neck, hand }
 
 enum CubbySkin: String, CaseIterable {
     case mor, mavi, turkuaz, yesil, sari, turuncu, kirmizi, pembe, beyaz, siyah
@@ -38,8 +38,8 @@ enum CubbySkin: String, CaseIterable {
     }
 }
 
-extension CubbyItem {
-    static let catalog: [(slot: CubbySlot, item: CubbyItem, tr: String, en: String)] = [
+extension CubbyOutfit {
+    static let catalog: [(category: CubbyCategory, outfit: CubbyOutfit, tr: String, en: String)] = [
         (.head, .noel, "Noel şapkası", "Santa hat"),
         (.head, .parti, "Parti şapkası", "Party hat"),
         (.head, .uykusapkasi, "Uyku şapkası", "Nightcap"),
@@ -202,9 +202,22 @@ extension CubbyItem {
         (.hand, .anahtar, "İngiliz anahtarı", "Wrench"),
     ]
 
-    static func all(in slot: CubbySlot) -> [CubbyItem] { catalog.filter { $0.slot == slot }.map(\.item) }
-    private static let byItem = Dictionary(uniqueKeysWithValues: catalog.map { ($0.item, $0) })
+    static func all(in category: CubbyCategory) -> [CubbyOutfit] {
+        catalog.filter { $0.category == category }.map(\.outfit)
+    }
 
-    var slot: CubbySlot { Self.byItem[self]?.slot ?? .hand }
-    var title: String { Self.byItem[self].map { Lang.isEnglish ? $0.en : $0.tr } ?? rawValue }
+    private static let byOutfit = Dictionary(uniqueKeysWithValues: catalog.map { ($0.outfit, $0) })
+
+    var title: String { Self.byOutfit[self].map { Lang.isEnglish ? $0.en : $0.tr } ?? rawValue }
+
+    /// Opak siperlikler ve göz bölgesini örten aksesuarlar yüzle birlikte çizildi.
+    var staticEyes: Bool {
+        switch self {
+        case .sovalye, .gozluk, .monokl, .ucboyut, .vr, .piksel, .maske, .snorkel, .gozbandi,
+             .kalpgozluk, .hippigozluk, .altingozluk, .yildizgozluk, .ninegozluk:
+            true
+        default:
+            false
+        }
+    }
 }

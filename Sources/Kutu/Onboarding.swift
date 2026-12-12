@@ -270,7 +270,7 @@ private struct OnboardingScene: View {
             switch scene.stage {
             case .opening:
                 VStack(spacing: 12) {
-                    cubby(.init(mood: .peek, items: look.items, skin: look.skin), wave: scene.wave)
+                    cubby(.init(mood: .peek, outfit: look.outfit, skin: look.skin), wave: scene.wave)
                         .offset(y: scene.arrived ? 0 : -126)
                         .opacity(scene.arrived ? 1 : 0)
                     Text(L("Merhaba, ben Cubby."))
@@ -300,7 +300,7 @@ private struct OnboardingScene: View {
                         .padding(.top, metrics.height)
                 }
                 VStack(spacing: 12) {
-                    cubby(.init(mood: .happy, items: look.items, skin: look.skin), awake: true)
+                    cubby(.init(mood: .happy, outfit: look.outfit, skin: look.skin), awake: true)
                     Text(L("Hazırsın"))
                 }
                 .padding(.top, metrics.height + 21)

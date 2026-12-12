@@ -80,9 +80,9 @@ struct ReminderTimingTests {
     }
 
     @Test func cubbyBirthdayOutfit() {
-        #expect(CubbyLook.choose(.init(mood: .music, birthday: true)).items == [.parti, .pasta])
-        #expect(CubbyLook.choose(.init(feast: .national, birthday: true)).items == [.bayrak])
-        #expect(CubbyLook.choose(.init(dressUp: false, fixed: [.bere], birthday: true)).items == [.bere])
+        #expect(CubbyLook.choose(.init(mood: .music, birthday: true)).outfit == .parti)
+        #expect(CubbyLook.choose(.init(feast: .national, birthday: true)).outfit == .bayrak)
+        #expect(CubbyLook.choose(.init(dressUp: false, fixed: .bere, birthday: true)).outfit == .bere)
     }
 
     @Test func midnightClockChange() {

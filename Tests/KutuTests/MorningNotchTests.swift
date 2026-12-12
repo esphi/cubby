@@ -91,19 +91,19 @@ func notchAndMusicEdgeShareTheirCubicOutline(displayScale: CGFloat) {
     }
 }
 
-@Test func cubbyThumbnailsCacheCompositeAndItem() async throws {
+@Test func cubbyThumbnailsCacheLookAndOutfit() async throws {
     let skin = CubbySkin.mor.imageResource
     guard resourceURL(skin.name, "png", subdir: skin.subdir) != nil else { return }
-    let source = CubbyThumbnail.look(.init(mood: .music, items: [.kulaklik]))
+    let source = CubbyThumbnail.look(.init(mood: .music, outfit: .kulaklik))
     async let first = source.image()
     async let second = source.image()
     let (one, two) = await (first, second)
-    let composite = try #require(one)
-    #expect(composite === two)
-    #expect(composite.height == 88)
-    let item = try #require(await CubbyThumbnail.item(.kulaklik).image())
-    #expect(max(item.width, item.height) <= 144)
-    #expect(await CubbyThumbnail.item(.kulaklik).image() === item)
+    let look = try #require(one)
+    #expect(look === two)
+    #expect(look.height == 88)
+    let outfit = try #require(await CubbyThumbnail.outfit(.kulaklik).image())
+    #expect(max(outfit.width, outfit.height) <= 144)
+    #expect(await CubbyThumbnail.outfit(.kulaklik).image() === outfit)
 }
 
 @Test @MainActor func appearanceInitialLayoutTiming() {

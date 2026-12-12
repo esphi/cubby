@@ -7,6 +7,7 @@ if CommandLine.arguments.contains("--claude-izin") {
 }
 
 MainActor.assumeIsolated {
+    if PreviewRenderer.runCubbyOnly() { exit(0) }
     Migration.run() // Store'dan önce
     let app = NSApplication.shared
     let delegate = AppDelegate()

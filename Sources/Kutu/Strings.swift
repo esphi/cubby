@@ -459,6 +459,7 @@ let englishStrings: [String: String] = [
     "Sade Cubby": "Plain Cubby",
     "Karıştır": "Surprise me",
     "Sade yap": "Make it plain",
+    "Kıyafetler yalnızca mor gövdeyle kullanılabilir.": "Outfits are only available with the purple body.",
     "Ne giysin?": "What should it wear?",
     "Başına": "Head",
     "Yüzüne": "Face",

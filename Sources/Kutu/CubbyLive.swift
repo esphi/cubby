@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Çentikte yaşayan Cubby: gövde resim, gözler ayrı katman. Gözler fareyi izler, kırpar, kapanır.
+/// Çentikte yaşayan Cubby: tek resim ve fareyi izleyen, kırpılıp kapanan gözler.
 /// Nefes ve göz kırpma ekran sunucusunda döner; uygulama yalnız göz bebeği kayınca iş yapar.
 struct CubbyLive: NSViewRepresentable {
     static let aspect: CGFloat = 353.0 / 227.0
@@ -32,14 +32,16 @@ final class CubbyLiveView: NSView {
     private let glasses = CAShapeLayer()
     private var observers: [NSObjectProtocol] = []
     private var gaze = CGPoint.zero
-    private var items: [CubbyItem: CALayer] = [:]
+    private var hasOutfitImage = false
 
     var look = CubbyLook(mood: .idle) {
         didSet {
             guard look != oldValue else { return }
-            if look.skin != oldValue.skin { updateSkin(animated: canAnimate && window != nil) }
-            if look.items != oldValue.items { dress() }
-            if look.mood != oldValue.mood || look.items != oldValue.items { apply() }
+            if look.skin != oldValue.skin || look.outfit != oldValue.outfit {
+                updateImage(animated: canAnimate && window != nil)
+                needsLayout = true
+            }
+            apply()
         }
     }
     private var mood: MascotMood { look.mood }
@@ -81,10 +83,10 @@ final class CubbyLiveView: NSView {
         glasses.strokeColor = CGColor(red: 1, green: 0.8, blue: 0.45, alpha: 1)
         figure.addSublayer(glasses)
         (eyes + lids + [glasses]).forEach { $0.zPosition = 2 }
-        updateSkin(animated: false)
+        updateImage(animated: false)
 
         let nc = NotificationCenter.default
-        guard animated else { return }
+        guard animated else { apply(); return }
         observers.append(nc.addObserver(forName: Self.mouseMoved, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.followMouse() }
         })
@@ -118,13 +120,14 @@ final class CubbyLiveView: NSView {
         if animated { apply() }
     }
 
-    /// Gövdenin yeri: şapka ya da eldeki eşya sığsın diye gerektiği kadar küçülür, alta oturur.
-    private var bodyRect: CGRect { look.bodyRect(in: bounds) }
+    private var artLayout: CubbyArt.Layout { CubbyArt.layout(in: bounds, dressed: hasOutfitImage) }
 
-    private var eyeRadius: CGFloat { bodyRect.height * 0.2 }
+    private var eyeRadius: CGFloat { artLayout.body.height * 0.2 }
 
-    private func updateSkin(animated: Bool) {
+    private func updateImage(animated: Bool) {
         let skin = look.skin
+        let outfit = look.outfit.flatMap(CubbyArt.image)
+        hasOutfitImage = outfit != nil
         let image = CubbySkins.image(for: skin)
         if animated, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
            !ProcessInfo.processInfo.isLowPowerModeEnabled {
@@ -136,57 +139,24 @@ final class CubbyLiveView: NSView {
         }
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        body.contents = image ?? CubbySkins.image(for: .mor)
+        body.contents = outfit ?? image ?? CubbySkins.image(for: .mor)
         let darkLids = image != nil && [.beyaz, .buz, .krom, .sari].contains(skin)
         let stroke: CGColor = darkLids ? CGColor(red: 26.0 / 255, green: 16.0 / 255, blue: 48.0 / 255, alpha: 1) : .white
         lids.forEach { $0.strokeColor = stroke }
         CATransaction.commit()
     }
 
-    /// Yeni eşya küçükten büyüyerek gelir, bırakılan hemen gider.
-    private func dress() {
-        for (i, l) in items where !look.items.contains(i) {
-            l.removeFromSuperlayer()
-            items[i] = nil
-        }
-        for i in look.items where items[i] == nil {
-            let l = CALayer()
-            l.contentsGravity = .resizeAspect
-            l.minificationFilter = .trilinear
-            l.contents = CubbyItems.image(i)
-            l.opacity = i.opacity
-            l.zPosition = i.behindEyes ? 1 : (i.slot == .neck ? 1.5 : 3)
-            figure.addSublayer(l)
-            items[i] = l
-            guard canAnimate, window != nil else { continue }
-            let pop = CASpringAnimation(keyPath: "transform.scale")
-            pop.fromValue = 0.2
-            pop.toValue = 1
-            pop.damping = 11
-            pop.stiffness = 220
-            pop.duration = min(0.9, pop.settlingDuration)
-            l.add(pop, forKey: "gel")
-        }
-        layout()
-    }
-
     override func layout() {
         super.layout()
-        let b = bodyRect, w = b.width, h = b.height, r = eyeRadius
+        let art = artLayout, b = art.body, h = b.height, r = eyeRadius
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         figure.bounds = bounds
         figure.position = CGPoint(x: bounds.midX, y: 0)
-        body.frame = b
-        for (i, l) in items {
-            let p = i.place, iw = w * p.width
-            l.bounds = CGRect(x: 0, y: 0, width: iw, height: iw * CubbyItems.ratio(i))
-            l.position = CGPoint(x: b.minX + w * p.x, y: h * p.y)
-            l.setValue(p.angle * .pi / 180, forKeyPath: "transform.rotation.z")
-        }
+        body.frame = art.image
         let ring = CGMutablePath()
         for i in 0..<2 {
-            let c = CGPoint(x: b.minX + w * (i == 0 ? 0.345 : 0.625), y: h * 0.52)
+            let c = CubbyArt.eye(i, in: b)
             eyes[i].bounds = CGRect(x: 0, y: 0, width: 2 * r, height: 2 * r)
             eyes[i].position = c
             eyes[i].cornerRadius = r
@@ -219,9 +189,10 @@ final class CubbyLiveView: NSView {
         let closed = mood == .sleep || mood == .happy || mood == .music
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        eyes.forEach { $0.isHidden = closed }
-        lids.forEach { $0.isHidden = !closed }
-        glasses.isHidden = mood != .focus
+        let staticEyes = hasOutfitImage && look.outfit?.staticEyes == true
+        eyes.forEach { $0.isHidden = staticEyes || closed }
+        lids.forEach { $0.isHidden = staticEyes || !closed }
+        glasses.isHidden = mood != .focus || hasOutfitImage
         CATransaction.commit()
         drawLids()
         followMouse()
@@ -230,10 +201,8 @@ final class CubbyLiveView: NSView {
             figure.removeAnimation(forKey: key)
         }
         eyes.forEach { $0.removeAllAnimations() }
-        items.values.forEach { $0.removeAnimation(forKey: "oyna") }
         guard canAnimate, window != nil else {
             body.removeAnimation(forKey: "renk")
-            items.values.forEach { $0.removeAllAnimations() }
             return
         }
         switch mood {
@@ -252,34 +221,7 @@ final class CubbyLiveView: NSView {
             blink.duration = 11
             blink.repeatCount = .infinity
             blink.isRemovedOnCompletion = false
-            eyes.forEach { $0.add(blink, forKey: "kırp") }
-        }
-        for (i, l) in items {
-            if let a = play(i, size: l.bounds.width) { l.add(a, forKey: "oyna") }
-        }
-    }
-
-    /// Eşyanın kendi kıpırtısı. Uzun aralar bilerek: sürekli oynayan şey göz yorar.
-    private func play(_ item: CubbyItem, size: CGFloat) -> CAAnimation? {
-        func keys(_ path: String, _ v: [CGFloat], _ t: [NSNumber], _ d: CFTimeInterval) -> CAAnimation {
-            let a = CAKeyframeAnimation(keyPath: path)
-            a.values = v
-            a.keyTimes = t
-            a.duration = d
-            a.repeatCount = .infinity
-            a.isAdditive = path != "transform.scale"
-            a.calculationMode = .cubic
-            a.isRemovedOnCompletion = false
-            return a
-        }
-        switch item.motion {
-        case .still: return nil
-        case .type: return keys("transform.translation.y", [0, -0.04, 0, -0.04, 0, -0.04, 0, 0].map { $0 * size }, [0, 0.05, 0.1, 0.16, 0.21, 0.27, 0.32, 1], 2.6)
-        case .sweep: return keys("transform.translation.x", [0, -0.3, -0.3, 0.05, 0, 0].map { $0 * size }, [0, 0.15, 0.3, 0.45, 0.5, 1], 4.2)
-        case .wiggle: return keys("transform.rotation.z", [0, 0.2, -0.16, 0.2, -0.1, 0, 0], [0, 0.07, 0.14, 0.21, 0.28, 0.34, 1], 3.2)
-        case .hop: return keys("transform.translation.y", [0, 0.16, 0, 0.07, 0, 0].map { $0 * size }, [0, 0.06, 0.12, 0.16, 0.2, 1], 3.6)
-        case .sway: return keys("transform.rotation.z", [0, 0.1, 0, -0.1, 0], [0, 0.25, 0.5, 0.75, 1], 3.4)
-        case .pulse: return keys("transform.scale", [1, 1.16, 1, 1.1, 1, 1], [0, 0.08, 0.16, 0.24, 0.32, 1], 1.9)
+            if !staticEyes { eyes.forEach { $0.add(blink, forKey: "kırp") } }
         }
     }
 
@@ -334,18 +276,39 @@ final class CubbyLiveView: NSView {
 enum CubbySkins {
     static func image(for skin: CubbySkin) -> CGImage? {
         let resource = skin.imageResource
-        return CubbyImages.layer(resource.name, subdir: resource.subdir)
+        return CubbyImages.image(resource.name, subdir: resource.subdir)
     }
 }
 
-enum CubbyItems {
-    static func image(_ i: CubbyItem) -> CGImage? {
-        CubbyImages.layer(i.rawValue, subdir: "maskot/esya")
+/// PNG tuvali ve içindeki 353 × 227 gövde. Koordinatlar alt kenardan ölçülür.
+enum CubbyArt {
+    static let imageSubdir = "maskot/tam"
+    static let canvasSize = CGSize(width: 545, height: 495)
+    static let bodyInCanvas = CGRect(x: 96, y: 64, width: 353, height: 227)
+
+    struct Layout {
+        let image: CGRect
+        let body: CGRect
     }
 
-    /// Boy / en.
-    static func ratio(_ i: CubbyItem) -> CGFloat {
-        guard let c = image(i), c.width > 0 else { return 1 }
-        return CGFloat(c.height) / CGFloat(c.width)
+    static func layout(in bounds: CGRect, dressed: Bool) -> Layout {
+        let size = dressed ? canvasSize : bodyInCanvas.size
+        let scale = min(bounds.width / size.width, bounds.height / size.height)
+        let image = CGRect(x: bounds.midX - size.width * scale / 2, y: bounds.minY,
+                           width: size.width * scale, height: size.height * scale)
+        guard dressed else { return Layout(image: image, body: image) }
+        let body = CGRect(x: image.minX + bodyInCanvas.minX * scale,
+                          y: image.minY + bodyInCanvas.minY * scale,
+                          width: bodyInCanvas.width * scale, height: bodyInCanvas.height * scale)
+        return Layout(image: image, body: body)
+    }
+
+    static func eye(_ index: Int, in body: CGRect) -> CGPoint {
+        CGPoint(x: body.minX + body.width * (index == 0 ? 0.345 : 0.625),
+                y: body.minY + body.height * 0.52)
+    }
+
+    static func image(_ outfit: CubbyOutfit) -> CGImage? {
+        CubbyImages.image(outfit.rawValue, subdir: imageSubdir)
     }
 }

@@ -617,17 +617,15 @@ final class NotchController: ObservableObject {
 
     var catLook: CubbyLook {
         let date = Date(), w = weather.now
-        let look = CubbyLook.choose(.init(
+        return CubbyLook.choose(.init(
             mood: catMood, skin: store.settings.cubbySkin, dressUp: store.settings.cubbyGiyinsin,
-            fixed: store.settings.cubbySabit.compactMap(CubbyItem.init), seed: Int(date.timeIntervalSince1970 / 3600), app: frontKind,
+            fixed: store.settings.cubbyOutfit, seed: Int(date.timeIntervalSince1970 / 3600), app: frontKind,
             feast: Feast.on(date, turkey: Locale.current.region?.identifier == "TR"),
             birthday: agenda.hasBirthdayToday,
             goal: !store.settings.skorGizle && date < goalUntil, match: matches.live != nil && !store.settings.takimlar.isEmpty,
             camera: privacy.cameraOn, mic: privacy.micOn, lowBattery: power.low, downloading: !downloads.items.isEmpty,
-            agentWorking: !agents.working.isEmpty, hour: cubbyHour,
+            steamDownloading: !downloads.steam.items.isEmpty, agentWorking: !agents.working.isEmpty, hour: cubbyHour,
             temp: w?.temp, weatherCode: w?.code, genre: store.settings.muzikTuruGiysi && !radio.playing ? media.track?.genre : nil))
-        guard !downloads.steam.items.isEmpty else { return look }
-        return CubbyLook(mood: look.mood, items: look.items.filter { $0.slot != .hand } + [.joystick], skin: look.skin)
     }
 
     // MARK: Kapalıyken canlı bilgi

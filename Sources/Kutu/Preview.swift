@@ -4,6 +4,22 @@ import SwiftUI
 /// Geliştirme: `--onizle <klasör>` ile panelin her sekmesini ekran dışında PNG'ye çizer ve çıkar.
 @MainActor
 enum PreviewRenderer {
+    /// Gardırop tek başına çizilirken panel, hesaplar ve ağ servisleri kurulmaz.
+    static func runCubbyOnly() -> Bool {
+        let args = CommandLine.arguments
+        guard args.contains("--onizle-cubby"),
+              let i = args.firstIndex(of: "--onizle"), i + 1 < args.count else { return false }
+        let dir = URL(fileURLWithPath: args[i + 1], isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try renderCubby(to: dir.appendingPathComponent("cubby.png"))
+        } catch {
+            fputs("Cubby önizlemesi: \(error)\n", stderr)
+            exit(1)
+        }
+        return true
+    }
+
     static func runIfRequested(_ c: NotchController) -> Bool {
         let args = CommandLine.arguments
         guard let i = args.firstIndex(of: "--onizle"), i + 1 < args.count else { return false }
@@ -29,8 +45,18 @@ enum PreviewRenderer {
                 RunLoop.main.run(until: Date().addingTimeInterval(1.0))
             }
             if args.contains("--onizle-ev") {
+                c.agents.setEnabled(true)
                 c.ai.refresh()
                 RunLoop.main.run(until: Date().addingTimeInterval(4))
+            }
+            // `--onizle-pano <satır>...`: tanıtım filmi için panoya sırayla örnek yazı koyar (gerçek panoyu değiştirir).
+            if let k = args.firstIndex(of: "--onizle-pano") {
+                c.clipboard.configure(c.store.settings)
+                for s in args[(k + 1)...].prefix(while: { !$0.hasPrefix("--") }) {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(s, forType: .string)
+                    RunLoop.main.run(until: Date().addingTimeInterval(3.3))
+                }
             }
             if args.contains("--onizle-ekran") {
                 c.screenshots.enable()
@@ -46,12 +72,19 @@ enum PreviewRenderer {
                 c.tab = tab
                 render(OpenPanel(c: c, store: c.store), size: c.shapeSizeOpen(), to: dir.appendingPathComponent("sekme-\(tab.rawValue).png"))
             }
+            render(ClosedActivity(c: c, media: c.media, focus: c.focus, agenda: c.agenda, privacy: c.privacy),
+                   size: CGSize(width: c.metrics.width + c.leftSide + c.rightSide, height: c.metrics.height),
+                   to: dir.appendingPathComponent("kapali-once.png"))
+            for (name, hovered) in [("bolme", nil), ("bolme-jpg", 0)] as [(String, Int?)] {
+                render(DropZonesView(actions: [.toJPG, .shrink, .removeBackground, .imagesToPDF], hovered: hovered, fileCount: 1).padding(10),
+                       size: CGSize(width: c.shapeSizeOpen().width, height: c.shapeSizeOpen().height - 86), to: dir.appendingPathComponent("\(name).png"))
+            }
             if args.contains("--onizle-odak") { c.focus.start(minutes: 25) }
             RunLoop.main.run(until: Date().addingTimeInterval(1.2))
             render(ClosedActivity(c: c, media: c.media, focus: c.focus, agenda: c.agenda, privacy: c.privacy),
                    size: CGSize(width: c.metrics.width + c.leftSide + c.rightSide, height: c.metrics.height),
                    to: dir.appendingPathComponent("kapali.png"))
-            renderCubby(to: dir.appendingPathComponent("cubby.png"))
+            try? renderCubby(to: dir.appendingPathComponent("cubby.png"))
             render(DropZonesView(actions: [.toJPG, .shrink, .removeBackground, .imagesToPDF], hovered: 1, fileCount: 2).padding(10),
                    size: CGSize(width: 780, height: 270), to: dir.appendingPathComponent("birakma.png"))
             c.settingsOpen = true
@@ -61,7 +94,7 @@ enum PreviewRenderer {
             }
             c.store.settings.kedi = true
             c.store.settings.cubbyGiyinsin = false
-            c.store.settings.cubbySabit = ["yumurta", "tavuk"]
+            c.store.settings.cubbyOutfit = .yumurta
             render(SettingsView(store: c.store, pane: .gorunum).padding(10), size: CGSize(width: 836, height: 900), to: dir.appendingPathComponent("ayar-gardirop.png"))
             c.store.settings.cubbyGiyinsin = true
             c.settingsOpen = false
@@ -100,32 +133,33 @@ enum PreviewRenderer {
     }
 
     /// Cubby'nin bütün hâlleri: üstte çentikteki boyu, altta büyütülmüş.
-    private static func renderCubby(to url: URL) {
+    private static func renderCubby(to url: URL) throws {
         let looks = [.idle, .happy, .sleep, .music, .focus].map { CubbyLook(mood: $0) }
-            + CubbyItem.allCases.map { CubbyLook(mood: $0 == .kulaklik ? .music : .idle, items: [$0]) }
-            + [CubbyLook(mood: .sleep, items: [.uykusapkasi, .ay]), CubbyLook(mood: .idle, items: [.noel, .laptop]), CubbyLook(mood: .idle, items: [.noel, .hediye]),
-               CubbyLook(mood: .idle, items: [.anten, .laptop]), CubbyLook(mood: .idle, items: [.baret, .laptop])]
+            + CubbyOutfit.catalog.map { CubbyLook(mood: $0.outfit == .kulaklik ? .music : .idle, outfit: $0.outfit) }
         let columns = 9
         let scale: CGFloat = 2, cell = CGSize(width: 190, height: 170)
         guard let ctx = CGContext(data: nil, width: Int(cell.width * scale) * columns, height: Int(cell.height * scale) * ((looks.count + columns - 1) / columns),
                                   bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
-                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { throw CocoaError(.fileWriteUnknown) }
         ctx.setFillColor(.black)
         ctx.fill(CGRect(x: 0, y: 0, width: ctx.width, height: ctx.height))
         ctx.scaleBy(x: scale, y: scale)
         for (i, m) in looks.enumerated() {
             for (h, y) in [(CGFloat(28), CGFloat(134)), (110, 8)] {
-                let v = CubbyLiveView(frame: NSRect(x: 0, y: 0, width: h * CubbyLive.aspect, height: h))
+                let v = CubbyLiveView(frame: NSRect(x: 0, y: 0, width: h * CubbyLive.aspect, height: h), animated: false)
                 v.look = m
                 v.layout()
                 ctx.saveGState()
-                ctx.translateBy(x: CGFloat(i % columns) * cell.width + 8, y: CGFloat(i / columns) * cell.height + y)
+                ctx.translateBy(x: CGFloat(i % columns) * cell.width + (cell.width - v.bounds.width) / 2, y: CGFloat((looks.count - 1) / columns - i / columns) * cell.height + y)
                 v.layer?.render(in: ctx)
                 ctx.restoreGState()
             }
         }
-        guard let img = ctx.makeImage() else { return }
-        try? NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:])?.write(to: url)
+        guard let img = ctx.makeImage(),
+              let data = NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:]) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        try data.write(to: url, options: .atomic)
     }
 
     private static func render<V: View>(_ view: V, size: CGSize, to url: URL) {

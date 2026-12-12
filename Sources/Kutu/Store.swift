@@ -51,7 +51,7 @@ struct Settings: Codable, Equatable {
     var cubbyYeriSabit = true
     var cubbyGiyinsin = true       // true: moduna göre değişir, false: hep cubbySabit
     var panelSusu = "oto"          // oto | kapali | PanelDecor
-    var cubbySabit: [String] = []  // boş = sade Cubby
+    private var cubbySabit: [String] = []  // Eski ayar dosyalarının anahtarı.
     var cubbyRenk = "mor"
     var muzikTuruGiysi = true
     var sehir = ""
@@ -97,6 +97,11 @@ struct Settings: Codable, Equatable {
     var yakalamaTakvimi = ""
     var yakalamaAnimsaticiListesi = ""
     var arayuzDili = "sistem"       // sistem | tr | en
+
+    var cubbyOutfit: CubbyOutfit? {
+        get { cubbySabit.lazy.compactMap(CubbyOutfit.init(rawValue:)).first }
+        set { cubbySabit = newValue.map { [$0.rawValue] } ?? [] }
+    }
 
     var cubbySkin: CubbySkin { CubbySkin(rawValue: cubbyRenk) ?? .mor }
 }

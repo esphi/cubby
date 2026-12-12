@@ -286,14 +286,10 @@ private struct CubbyPersonaPicker: View {
         Text(L("Tipler"))
         LazyVGrid(columns: columns, spacing: 6) {
             ForEach(CubbyPersona.all) { persona in
-                let look = CubbyLook(mood: .idle, items: persona.items, skin: persona.skin)
-                let selected = settings.cubbySkin == persona.skin
-                    && Set(settings.cubbySabit) == Set(persona.items.map(\.rawValue))
+                let look = CubbyLook(mood: .idle, outfit: persona.outfit)
+                let selected = settings.cubbyOutfit == persona.outfit
                 Button {
-                    var next = settings
-                    next.cubbySabit = persona.items.map(\.rawValue)
-                    next.cubbyRenk = persona.skin.rawValue
-                    settings = next
+                    settings.cubbyOutfit = persona.outfit
                 } label: {
                     VStack(spacing: 5) {
                         CubbyStill(source: .look(look))
@@ -317,74 +313,52 @@ private struct CubbyPersonaPicker: View {
     }
 }
 
-/// Kendi Cubby'ni giydir: her yuvaya bir eşya.
+/// Kendi Cubby'ni giydir: gardıroptan tek görünüm seçilir.
 private struct CubbyPicker: View {
     @Binding var settings: Settings
-    @State private var slot = CubbySlot.head
-
-    private var look: CubbyLook {
-        CubbyLook(mood: .idle, items: settings.cubbySabit.compactMap(CubbyItem.init), skin: settings.cubbySkin)
-    }
+    @State private var category = CubbyCategory.head
 
     var body: some View {
-        let preview = look
-        let chosen = preview.items
+        let chosen = settings.cubbyOutfit
         HStack(spacing: 16) {
-            CubbyLive(look: preview, awake: false)
+            CubbyLive(look: .init(mood: .idle, outfit: chosen), awake: false)
                 .frame(width: 52 * CubbyLive.aspect, height: 52)
                 .frame(width: 120, height: 84)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.4)))
             VStack(alignment: .leading, spacing: 9) {
-                Text(chosen.isEmpty ? L("Sade Cubby") : chosen.map(\.title).joined(separator: " + ")).font(.system(size: 13, weight: .semibold)).lineLimit(2)
+                Text(chosen?.title ?? L("Sade Cubby")).font(.system(size: 13, weight: .semibold)).lineLimit(2)
                 HStack(spacing: 8) {
-                    Button(L("Karıştır")) { settings.cubbySabit = shuffled() }
-                    Button(L("Sade yap")) { settings.cubbySabit = [] }.disabled(chosen.isEmpty)
+                    Button(L("Karıştır")) { settings.cubbyOutfit = CubbyOutfit.allCases.randomElement() }
+                    Button(L("Sade yap")) { settings.cubbyOutfit = nil }.disabled(chosen == nil)
                 }
             }
         }
-        Segments(title: L("Ne giysin?"), options: [(.head, L("Başına")), (.face, L("Yüzüne")), (.neck, L("Boynuna")), (.hand, L("Eline"))], selection: $slot)
+        Segments(title: L("Ne giysin?"), options: [(.head, L("Başına")), (.face, L("Yüzüne")), (.neck, L("Boynuna")), (.hand, L("Eline"))], selection: $category)
         LazyVGrid(columns: cubbyGridColumns, spacing: 6) {
-            ForEach(CubbyItem.all(in: slot), id: \.self) { item in
-                CubbyTile(thumbnail: .item(item), title: item.title, selected: chosen.contains(item)) {
-                    toggle(item)
+            ForEach(CubbyOutfit.all(in: category), id: \.self) { outfit in
+                CubbyTile(thumbnail: .look(.init(mood: .idle, outfit: outfit)), title: outfit.title, selected: chosen == outfit) {
+                    settings.cubbyOutfit = chosen == outfit ? nil : outfit
                 }
             }
-        }
-    }
-
-    private func toggle(_ item: CubbyItem) {
-        let chosen = look.items
-        var l = chosen.filter { $0.slot != item.slot }
-        if !chosen.contains(item) { l.append(item) }
-        settings.cubbySabit = l.map(\.rawValue)
-    }
-
-    private func shuffled() -> [String] {
-        CubbySlot.allCases.compactMap { slot in
-            if (slot == .face || slot == .neck), !Bool.random() { return nil }
-            return CubbyItem.all(in: slot).randomElement()?.rawValue
         }
     }
 }
 
 /// Cubby'nin bazı hâllerinin hareketsiz önizlemesi.
 private struct Wardrobe: View {
-    let skin: CubbySkin
-
     private let looks: [(String, CubbyLook)] = [
-        ("Kodda", .init(mood: .idle, items: [.laptop])), ("Araştırmada", .init(mood: .idle, items: [.buyutec])),
-        ("Oyunda", .init(mood: .idle, items: [.oyunkulakligi, .joystick])), ("Müzikte", .init(mood: .music, items: [.kulaklik])),
-        ("Yağmurda", .init(mood: .idle, items: [.semsiye])), ("Yılbaşında", .init(mood: .idle, items: [.noel, .hediye])),
-        ("Saçmalarken", .init(mood: .idle, items: [.yumurta, .tavuk])), ("Maçta", .init(mood: .idle, items: [.taraftar, .vuvuzela])),
-        ("Golde", .init(mood: .happy, items: [.taraftar, .kupa])), ("Uykuda", .init(mood: .sleep, items: [.uykusapkasi, .ay])),
+        ("Kodda", .init(mood: .idle, outfit: .laptop)), ("Araştırmada", .init(mood: .idle, outfit: .buyutec)),
+        ("Oyunda", .init(mood: .idle, outfit: .joystick)), ("Müzikte", .init(mood: .music, outfit: .kulaklik)),
+        ("Yağmurda", .init(mood: .idle, outfit: .semsiye)), ("Yılbaşında", .init(mood: .idle, outfit: .noel)),
+        ("Saçmalarken", .init(mood: .idle, outfit: .yumurta)), ("Maçta", .init(mood: .idle, outfit: .vuvuzela)),
+        ("Golde", .init(mood: .happy, outfit: .kupa)), ("Uykuda", .init(mood: .sleep, outfit: .uykusapkasi)),
     ]
 
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 8) {
             ForEach(looks, id: \.0) { name, look in
-                let preview = CubbyLook(mood: look.mood, items: look.items, skin: skin)
                 VStack(spacing: 5) {
-                    CubbyStill(source: .look(preview)).frame(width: 34 * CubbyLive.aspect, height: 34)
+                    CubbyStill(source: .look(look)).frame(width: 34 * CubbyLive.aspect, height: 34)
                     Text(L(name)).font(.system(size: 10.5, weight: .medium)).foregroundStyle(.white.opacity(0.6))
                 }
                 .frame(maxWidth: .infinity).padding(.top, 12).padding(.bottom, 7)
@@ -430,14 +404,15 @@ struct AppearancePane: View {
                     Toggle(L("Cubby hep yerinde kalsın"), isOn: $settings.cubbyYeriSabit)
                     Hint(text: L("Maç skoru, toplantı ve şarj bilgisi sola geçer. Kapatırsan iki yana yayılır, o sırada Cubby gizlenir."))
                     Segments(title: L("Görünüşü"), options: [(true, L("Moduna göre")), (false, L("Hep aynı"))], selection: $settings.cubbyGiyinsin)
-                    if !settings.cubbyGiyinsin { CubbyPersonaPicker(settings: $settings) }
                     CubbySkinPicker(selection: $settings.cubbyRenk, skin: settings.cubbySkin)
-                    if settings.cubbyGiyinsin {
+                    Hint(text: L("Kıyafetler yalnızca mor gövdeyle kullanılabilir."))
+                    if settings.cubbySkin == .mor, settings.cubbyGiyinsin {
                         Toggle(L("Çalan müziğe göre giyinsin"), isOn: $settings.muzikTuruGiysi)
                         Hint(text: L("Spotify’da tür bulmak için sanatçı ve şarkı adı Apple’ın müzik aramasına gönderilir."))
                         Hint(text: L("İşine, havaya ve özel güne göre giyinir. Boşta üç saatte bir yeni bir tipe bürünür, arada başka eşyalar takar. Yalnız öndeki uygulamanın adına bakar."))
-                        Wardrobe(skin: settings.cubbySkin)
-                    } else {
+                        Wardrobe()
+                    } else if settings.cubbySkin == .mor {
+                        CubbyPersonaPicker(settings: $settings)
                         CubbyPicker(settings: $settings)
                     }
                 }
